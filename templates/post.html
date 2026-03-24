@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.titulo }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Mi Blog Python 🚀</h2>
+        <a href="/">Inicio</a>
+    </nav>
+
+    <div class="container">
+        <h1>{{ post[1] }}</h1>
+        <p>{{ post[2] }}</p>
+
+        <a href="/">← Volver</a>
+    </div>
+
+</body>
+</html>

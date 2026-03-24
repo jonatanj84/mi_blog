@@ -1,0 +1,118 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background-color: #f5f7fa;
+}
+
+/* NAVBAR */
+nav {
+    background: #1e272e;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: #00a8ff;
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+/* CONTENEDOR */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* TARJETAS */
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.08);
+}
+
+.card img {
+    width: 25%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.card a {
+    color: #0984e3;
+    font-weight: bold;
+}
+
+/* FORMULARIO */
+/* CONTENEDOR DEL FORM */
+.form-card {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+}
+
+.form-card h2 {
+    margin-bottom: 20px;
+}
+
+/* CAMPOS */
+.form-group {
+    margin-bottom: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: none;
+}
+
+/* BOTÓN */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #0984e3, #6c5ce7);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.03);
+}
+
+/* INPUT FILE */
+.file-label {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #6c5ce7;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.file-upload input[type="file"] {
+    display: none;
+}
+
+#nombre-archivo {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #555;
+}

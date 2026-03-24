@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Blog de Python</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h2>Mi Blog Python 🚀</h2>
+        <a href="/">Inicio</a>
+        <a href="/crear">Crear Post</a>
+
+    </nav>
+
+    <div class="container">
+        <h1>Últimos artículos</h1>
+
+        {% for post in posts %}
+            <div class="card">
+                <h2>{{ post[1] }}</h2>
+                <p>{{ post[2] }}</p>
+                <a href="/post/{{ post[0] }}">Leer más</a>
+                {% if post[3] %}
+                <img src="{{ url_for('static', filename='uploads/' + post[3]) }}" width="400">
+                {% endif %}
+            </div>
+
+        {% endfor %}
+    </div>
+
+</body>
+</html>
