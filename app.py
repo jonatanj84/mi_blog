@@ -2,6 +2,7 @@ import sqlite3
 import os
 from flask import Flask, render_template
 from flask import request, redirect
+from flask import session
 
 
 
@@ -54,9 +55,20 @@ def obtener_post(id):
     conn.close()
     return post
 
+def eliminar_post(id):
+    conn = sqlite3.connect("blog.db")
+    cursor = conn.cursor()
 
+    cursor.execute("DELETE FROM posts WHERE id=?", (id,))
+
+    conn.commit()
+    conn.close()
+
+USUARIO = "admin"
+PASSWORD = "1234"
 
 app = Flask(__name__)
+app.secret_key = "mi_clave_secreta"
 
 UPLOAD_FOLDER = "static/uploads"
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
@@ -86,12 +98,14 @@ def post(id):
 
 @app.route("/crear", methods=["GET", "POST"])
 def crear():
+    if "usuario" not in session:
+        return redirect("/login")
+
     if request.method == "POST":
         titulo = request.form["titulo"]
         contenido = request.form["contenido"]
 
-        archivo = request.files["imagen"]
-
+        archivo = request.files.get("imagen")
         nombre_imagen = None
 
         if archivo and archivo.filename != "":
@@ -104,6 +118,33 @@ def crear():
         return redirect("/")
 
     return render_template("crear.html")
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        usuario = request.form["usuario"]
+        password = request.form["password"]
+
+        if usuario == USUARIO and password == PASSWORD:
+            session["usuario"] = usuario
+            return redirect("/")
+        else:
+            return "Credenciales incorrectas"
+
+    return render_template("login.html")
+
+@app.route("/logout")
+def logout():
+    session.pop("usuario", None)
+    return redirect("/")
+
+@app.route("/eliminar/<int:id>")
+def eliminar(id):
+    if "usuario" not in session:
+        return redirect("/login")
+
+    eliminar_post(id)
+    return redirect("/")
 
 if __name__ == "__main__":
     crear_db()

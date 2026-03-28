@@ -10,7 +10,11 @@
         <h2>Mi Blog Python 🚀</h2>
         <a href="/">Inicio</a>
         <a href="/crear">Crear Post</a>
-
+        {% if session.usuario %}
+        <a href="/logout">Cerrar sesión</a>
+        {% else %}
+        <a href="/login">Login</a>
+        {% endif %}
     </nav>
 
     <div class="container">
@@ -24,9 +28,18 @@
                 {% if post[3] %}
                 <img src="{{ url_for('static', filename='uploads/' + post[3]) }}" width="400">
                 {% endif %}
+                {% if session.usuario %}
+                <a href="/eliminar/{{ post[0] }}"
+                   class="btn-eliminar"
+                   onclick="return confirm('¿Seguro que quieres eliminar este post?')">
+                   Eliminar
+                </a>
+        {% endif %}
             </div>
 
         {% endfor %}
+
+
     </div>
 
 </body>
