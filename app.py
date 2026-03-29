@@ -5,7 +5,6 @@ from flask import request, redirect
 from flask import session
 
 
-
 #Este código crea una “tabla” donde se guardan tus artículos
 def crear_db():
     conn = sqlite3.connect("blog.db")
