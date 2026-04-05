@@ -1,33 +1,76 @@
 body {
-    font-family: 'Segoe UI', sans-serif;
+    font-family: 'Poppins', sans-serif;
+    background: #f1f5f9;
     margin: 0;
-    background-color: #f5f7fa;
 }
 
 /* NAVBAR */
 nav {
-    background: #1e272e;
+    background: #0f172a;
     color: white;
-    padding: 15px 30px;
+    padding: 15px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
+nav h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
 nav a {
-    color: #00a8ff;
+    color: #38bdf8;
     text-decoration: none;
-    margin-left: 15px;
+    font-weight: 500;
 }
 
 /* CONTENEDOR */
 .container {
-    max-width: 900px;
-    margin: auto;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+
+}
+
+/* FONDO */
+.login-body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CONTENEDOR */
+.login-container {
+    width: 100%;
+    max-width: 400px;
     padding: 20px;
 }
 
+input {
+    margin: 10px auto;
+}
+
+button{
+   display: inline-block;
+    padding: 10px 15px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
 /* TARJETAS */
+
 .card {
     background: white;
     padding: 20px;
@@ -42,9 +85,25 @@ nav a {
     margin-bottom: 10px;
 }
 
-.card a {
-    color: #0984e3;
-    font-weight: bold;
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #555;
 }
 
 /* FORMULARIO */
@@ -82,15 +141,14 @@ textarea {
 
 /* BOTÓN */
 .btn {
-    width: 100%;
-    padding: 12px;
-    background: linear-gradient(135deg, #0984e3, #6c5ce7);
+    display: inline-block;
+    padding: 10px 15px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
     color: white;
+    border-radius: 8px;
+    text-decoration: none;
     border: none;
-    border-radius: 10px;
     cursor: pointer;
-    font-size: 16px;
-    transition: 0.3s;
 }
 
 .btn:hover {
